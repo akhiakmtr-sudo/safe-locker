@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Safe Locker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="heart">❤️</span>
+          <h1>Safe Locker</h1>
+        </div>
+        <div class="user-menu">
+          <span id="userEmail">user@example.com</span>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="upload-section">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <h3>Drag & drop files here</h3>
+            <p>or</p>
+            <button
+              class="browse-btn"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              Select files
+            </button>
+            <input type="file" id="fileInput" multiple style="display: none" />
+            <p class="file-limit">Maximum file size: 500MB</p>
+          </div>
+          <div class="progress-bar" id="progressBar" style="display: none">
+            <div class="progress" id="progress"></div>
+          </div>
+        </section>
+
+        <section class="categories-section">
+          <div class="categories-header">
+            <h2>Your Files</h2>
+            <div class="categories-tabs">
+              <button class="tab active" onclick="filterFiles('all')">
+                All
+              </button>
+              <button class="tab" onclick="filterFiles('photos')">
+                Photos
+              </button>
+              <button class="tab" onclick="filterFiles('videos')">
+                Videos
+              </button>
+              <button class="tab" onclick="filterFiles('documents')">
+                Documents
+              </button>
+              <button class="tab" onclick="filterFiles('songs')">Songs</button>
+            </div>
+          </div>
+
+          <div class="files-grid" id="filesGrid">
+            <div class="empty-state">
+              <p>No files uploaded yet</p>
+              <p>Drag and drop files above to get started</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          &copy; 2024 Safe Locker. All rights reserved. | Secure Cloud Storage
+          Solution
+        </p>
+      </footer>
+    </div>
+
+    <div class="modal" id="fileModal" style="display: none">
+      <div class="modal-content">
+        <h3>File Actions</h3>
+        <div class="modal-actions">
+          <button onclick="downloadSelectedFile()" class="modal-btn download">
+            Download
+          </button>
+          <button onclick="deleteSelectedFile()" class="modal-btn delete">
+            Delete
+          </button>
+          <button onclick="closeModal()" class="modal-btn cancel">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
